@@ -13,14 +13,14 @@
     <link rel="stylesheet" href="style.css">
 
     <!-- Scanner câmera -->
-    <script src="https://unpkg.com/html5-qrcode"></script>
+    <script defer src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 </head>
 
 <body>
 
 <header>
     <h1>📦 WMS Inventário Patrimonial TI</h1>
-    <p>Coleta profissional de ativos - modo galpão</p>
+    <p>Coleta patrimonial — modo local</p>
 </header>
 
 <main>
@@ -31,10 +31,13 @@
     <section class="scanner-box">
 
         <h2>🔎 Leitura de Patrimônio</h2>
+        <p id="statusLocal" class="status-local" role="status" aria-live="polite">Carregando dados locais…</p>
+        <label for="inputPatrimonio">Código patrimonial</label>
 
         <input
             type="text"
             id="inputPatrimonio"
+            maxlength="120"
             placeholder="Bipe ou digite o patrimônio (ex: PAT0001)"
             autocomplete="off"
             autofocus
@@ -136,7 +139,7 @@
 <!-- =========================
      FEEDBACK WMS (VERDE / VERMELHO)
 ========================= -->
-<div id="feedbackWMS" class="feedback-wms ready">
+<div id="feedbackWMS" class="feedback-wms ready" aria-hidden="true">
     <span id="feedbackTexto">APONTE PARA O PATRIMÔNIO</span>
 </div>
 
@@ -144,20 +147,22 @@
      FOOTER
 ========================= -->
 <footer>
-    <p>Sistema WMS - Locadora de TI | Inventário Patrimonial</p>
+    <p>Inventário patrimonial de TI — protótipo local</p>
 </footer>
 
 <!-- =========================
      APP JS
 ========================= -->
-<script src="app.js"></script>
+<script type="module" src="app.js"></script>
 
 <!-- =========================
      PWA SERVICE WORKER
 ========================= -->
 <script>
 if ("serviceWorker" in navigator) {
-    navigator.serviceWorker.register("service-worker.js");
+    navigator.serviceWorker.register("service-worker.js").catch(() => {
+        console.warn("O cache offline não pôde ser iniciado.");
+    });
 }
 </script>
 
